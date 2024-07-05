@@ -12,4 +12,15 @@ Feature releases (bumping either the major or the minor part of the version numb
 4. Go to the GitHub [releases page](https://github.com/enthought/apptools/releases) and create a release from the tag; paste the release notes into the release description, and adjust formatting from reST to MarkDown. Publish the release.
 5. Double check that the automated PyPI release workflow worked as intended, and that the new release is visible at https://pypi.org/project/apptools/.
 6. Make a new PR to bump the version again: `MINOR` should be updated to the correct value for the _next_ release, and `IS_RELEASED` should be changed to `False`. Merge after suitable human and bot review.
-7. Docs: TBD
+7. Updating documentation:
+    * Check out the release tag.
+    * Run `python etstool.py install`
+    * Run `python etstool.py docs`
+    * Check out the `gh-pages` branch; the docs built in the previous step will now be visible as untracked files under `docs/build`; other untracked files can safely be deleted.
+    * Remove `docs/build/.doctrees`, `docs/build/.nojekyll` and `docs/build/.buildinfo`; we don't need these.
+    * Make a new directory for the old contents of the top-level directory if necessary, move those contents into that directory.
+    * Copy new content from `docs/build` to the top level directory.
+    * Commit changes, make a PR against the `gh-pages` branch.
+    * Once the PR is merged, check that the content at https://docs.enthought.com/apptools/ has been successfully updated.
+
+
