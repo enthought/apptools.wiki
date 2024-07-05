@@ -1,0 +1,13 @@
+# Making a feature release.
+
+Feature releases (bumping either the major or the minor part of the version number trio) can typically be made directly from the main branch of the repository, without the need for a separate release branch. Here's a summary of the process:
+
+0. [The hard part] Verify that the codebase is in a fit state to release; review open issues and PRs, check that tests pass, etc. From this point onwards we assume that PRs intended for inclusion in the release have been reviewed and merged, and that the main branch is ready for release.
+1. Create a PR to update the `CHANGES.txt` changelog file and bump the version information in the `setup.py` file.
+     * For the changelog, `python etstool.py changelog build` assembles the changelog snippets from `docs/releases/upcoming` and adds them to the `CHANGES.txt` file. That file will typically then require some manual cleanup and editing.
+     * For the version information, `IS_RELEASED` should be changed to `True`, and the `MAJOR` and `MINOR` constants should have the appropriate values for the intended release. For a feature release, `MICRO` should be `0`.
+   Merge the PR (using squash-merge as normal) after suitable human and automated reviews.
+2. Update the main branch for the PR merged in the previous step.
+3. Tag the merge commit with an _annotated_ tag. Ideally, include the release notes for the release in the tag message.
+4. Make a new PR to bump the version again: `MINOR` should be updated to the correct value for the _next_ release, and `IS_RELEASED` should be changed to `False`. Merge after suitable human and bot review.
+5. Docs: TBD
