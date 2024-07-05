@@ -1,4 +1,4 @@
-# Making a feature release.
+# Making a feature release
 
 Feature releases (bumping either the major or the minor part of the version number trio) can typically be made directly from the main branch of the repository, without the need for a separate release branch. Here's a summary of the process:
 
