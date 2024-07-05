@@ -10,6 +10,6 @@ Feature releases (bumping either the major or the minor part of the version numb
 2. Update the main branch for the PR merged in the previous step.
 3. Tag the merge commit with an _annotated_ tag of the form `<major>.<minor>.<micro>` (e.g., `git tag -a 6.7.0`). Ideally, include the release notes for the release in the tag message. Push the tag to GitHub (`git push --tags`).
 4. Go to the GitHub [releases page](https://github.com/enthought/apptools/releases) and create a release from the tag; paste the release notes into the release description, and adjust formatting from reST to MarkDown. Publish the release.
-5. Double check that the automated PyPI release workflow worked as intended.
+5. Double check that the automated PyPI release workflow worked as intended, and that the new release is visible at https://pypi.org/project/apptools/.
 6. Make a new PR to bump the version again: `MINOR` should be updated to the correct value for the _next_ release, and `IS_RELEASED` should be changed to `False`. Merge after suitable human and bot review.
 7. Docs: TBD
