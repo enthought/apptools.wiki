@@ -20,7 +20,9 @@ Feature releases (bumping either the major or the minor part of the version numb
     * Remove `docs/build/.doctrees`, `docs/build/.nojekyll` and `docs/build/.buildinfo`; we don't need these.
     * Make a new directory for the old contents of the top-level directory if necessary, move those contents into that directory.
     * Copy new content from `docs/build` to the top level directory.
-    * Commit changes, make a PR against the `gh-pages` branch.
+    * Commit changes.
+    * Test docs locally by running `python -m http.server` and going to `localhost:8000` in a browser.
+    * Make a PR against the `gh-pages` branch.
     * Once the PR is merged, check that the content at https://docs.enthought.com/apptools/ has been successfully updated.
 
 
