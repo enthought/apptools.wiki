@@ -8,7 +8,7 @@ Feature releases (bumping either the major or the minor part of the version numb
      * For the version information, `IS_RELEASED` should be changed to `True`, and the `MAJOR` and `MINOR` constants should have the appropriate values for the intended release. For a feature release, `MICRO` should be `0`.
    Merge the PR (using squash-merge as normal) after suitable human and automated reviews.
 2. Update the main branch for the PR merged in the previous step.
-3. Tag the merge commit with an _annotated_ tag. Ideally, include the release notes for the release in the tag message. Push the tag to GitHub.
+3. Tag the merge commit with an _annotated_ tag of the form `<major>.<minor>.<micro>` (e.g., `git tag -a 6.7.0`). Ideally, include the release notes for the release in the tag message. Push the tag to GitHub (`git push --tags`).
 4. Go to the GitHub releases page and create a release from the tag; paste the release notes into the release description.
 5. Double check that the automated PyPI release workflow worked as intended.
 6. Make a new PR to bump the version again: `MINOR` should be updated to the correct value for the _next_ release, and `IS_RELEASED` should be changed to `False`. Merge after suitable human and bot review.
